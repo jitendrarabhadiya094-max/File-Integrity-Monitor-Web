@@ -25,3 +25,7 @@ Thumbs.db
 
 # Application Logs
 *.log
+# Pytest and Coverage
+.pytest_cache/
+.coverage
+htmlcov/

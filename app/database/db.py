@@ -7,16 +7,19 @@ DATABASE_PATH = DATABASE_DIR / "file_integrity.db"
 
 def get_connection():
     """Create and return a SQLite database connection."""
+
     connection = sqlite3.connect(DATABASE_PATH)
     connection.row_factory = sqlite3.Row
+
     return connection
 
 
 def initialize_database():
     """Create required database tables."""
 
-    with get_connection() as connection:
+    connection = get_connection()
 
+    try:
         connection.execute("""
             CREATE TABLE IF NOT EXISTS file_records (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -50,3 +53,10 @@ def initialize_database():
         """)
 
         connection.commit()
+
+    except Exception:
+        connection.rollback()
+        raise
+
+    finally:
+        connection.close()
