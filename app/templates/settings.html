@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-header">
+    <div>
+        <h1>System Settings</h1>
+        <p>GUJJU CYBERX - Application Configuration & System Information</p>
+    </div>
+</div>
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <h3>Total Files</h3>
+        <h2>{{ total_files }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Total Scans</h3>
+        <h2>{{ total_scans }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Security Events</h3>
+        <h2>{{ total_events }}</h2>
+    </div>
+
+</div>
+
+<div class="dashboard-section">
+
+    <h2>Application Information</h2>
+
+    <table>
+        <tbody>
+            <tr>
+                <td>Application Name</td>
+                <td>{{ app_name }}</td>
+            </tr>
+
+            <tr>
+                <td>Application Version</td>
+                <td>{{ app_version }}</td>
+            </tr>
+
+            <tr>
+                <td>Hash Algorithm</td>
+                <td>{{ hash_algorithm }}</td>
+            </tr>
+
+            <tr>
+                <td>Application Mode</td>
+                <td>Localhost</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<div class="dashboard-section">
+
+    <h2>Monitoring Configuration</h2>
+
+    <table>
+        <tbody>
+            <tr>
+                <td>Monitored Directory</td>
+                <td>{{ monitored_path }}</td>
+            </tr>
+
+            <tr>
+                <td>Directory Status</td>
+                <td>
+                    {% if monitored_exists %}
+                        <span class="status-badge unchanged">AVAILABLE</span>
+                    {% else %}
+                        <span class="status-badge deleted">NOT FOUND</span>
+                    {% endif %}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<div class="dashboard-section">
+
+    <h2>Database Information</h2>
+
+    <table>
+        <tbody>
+            <tr>
+                <td>Database Type</td>
+                <td>SQLite</td>
+            </tr>
+
+            <tr>
+                <td>Database Path</td>
+                <td>{{ database_path }}</td>
+            </tr>
+
+            <tr>
+                <td>Database Status</td>
+                <td>
+                    {% if database_exists %}
+                        <span class="status-badge unchanged">CONNECTED</span>
+                    {% else %}
+                        <span class="status-badge deleted">NOT FOUND</span>
+                    {% endif %}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<div class="dashboard-section">
+
+    <h2>Security Configuration</h2>
+
+    <table>
+        <tbody>
+            <tr>
+                <td>Hashing Method</td>
+                <td>SHA-256</td>
+            </tr>
+
+            <tr>
+                <td>Scanning Mode</td>
+                <td>Manual Scan</td>
+            </tr>
+
+            <tr>
+                <td>Network Exposure</td>
+                <td>Localhost Only</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-header">
+
+    <div>
+        <h1>Security Dashboard</h1>
+        <p>Welcome to GUJJU CYBERX File Integrity Monitor</p>
+    </div>
+
+    <div class="system-status">
+        <span class="status-dot"></span>
+        System Online
+    </div>
+
+</div>
+
+
+<!-- Flash Messages -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+        {% for category, message in messages %}
+
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+{% endwith %}
+
+
+<!-- Scan Button -->
+
+<div class="dashboard-section">
+
+    <h2>Security Scan</h2>
+
+    <p>
+        Scan your monitored directory to detect file changes.
+    </p>
+
+    <form action="{{ url_for('dashboard.scan_now') }}" method="POST">
+
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token() }}"
+        >
+
+        <button type="submit" class="scan-button">
+            🔍 SCAN NOW
+        </button>
+
+    </form>
+
+</div>
+
+
+<!-- Statistics -->
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <h3>Total Files</h3>
+        <h2>{{ total_files }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Protected Files</h3>
+        <h2>{{ protected_files }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Modified Files</h3>
+        <h2>{{ modified_files }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Deleted Files</h3>
+        <h2>{{ deleted_files }}</h2>
+    </div>
+
+</div>
+
+
+<!-- File Monitoring Overview -->
+
+<div class="dashboard-section">
+
+    <h2>File Monitoring Overview</h2>
+
+    {% if files %}
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>File Name</th>
+                    <th>Size</th>
+                    <th>SHA-256 Hash</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for file_path, file_info in files.items() %}
+
+                <tr>
+
+                    <td>{{ file_path }}</td>
+
+                    <td>{{ file_info.size }} Bytes</td>
+
+                    <td>
+                        <code>{{ file_info.hash }}</code>
+                    </td>
+
+                    <td>
+
+                        <span class="status-badge {{ file_info.status|lower }}">
+                            {{ file_info.status }}
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <p>No monitored files found. Click SCAN NOW to begin monitoring.</p>
+
+    {% endif %}
+
+</div>
+
+
+<!-- Security Information -->
+
+<div class="dashboard-section">
+
+    <h2>Security Information</h2>
+
+    <p>
+        GUJJU CYBERX uses SHA-256 hashing to detect unauthorized
+        modifications in monitored files.
+    </p>
+
+    <p>
+        Scanning Mode: <strong>Manual Scan</strong>
+    </p>
+
+    <p>
+        Network Exposure: <strong>Localhost Only</strong>
+    </p>
+
+</div>
+
+
+{% endblock %}

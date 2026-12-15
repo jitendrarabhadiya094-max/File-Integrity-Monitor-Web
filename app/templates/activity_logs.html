@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Activity Logs | GUJJU CYBERX{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <h1>Activity Logs</h1>
+        <p>File Integrity Monitoring Events</p>
+    </div>
+
+    <div class="system-status">
+        <span class="status-dot"></span>
+        System Online
+    </div>
+</header>
+
+<section class="welcome-section">
+    <h2>Security Activity History</h2>
+    <p>Track file creation, modification and deletion events.</p>
+</section>
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <p>Total Events</p>
+        <h2>{{ total_logs }}</h2>
+        <span>Recorded activities</span>
+    </div>
+
+</section>
+
+<section class="activity-section">
+
+    <div class="section-heading">
+        <h2>Recorded Events</h2>
+        <span>ACTIVITY MONITORING</span>
+    </div>
+
+    <div class="event-filters">
+        <a href="{{ url_for('activity_logs.index', event='ALL') }}">ALL</a> |
+        <a href="{{ url_for('activity_logs.index', event='NEW') }}">NEW</a> |
+        <a href="{{ url_for('activity_logs.index', event='MODIFIED') }}">MODIFIED</a> |
+        <a href="{{ url_for('activity_logs.index', event='DELETED') }}">DELETED</a>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>FILE NAME</th>
+                    <th>EVENT</th>
+                    <th>DATE & TIME</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for log in logs %}
+
+                <tr>
+                    <td>{{ log.file_path }}</td>
+
+                    <td>
+                        <span class="badge protected">
+                            {{ log.event_type }}
+                        </span>
+                    </td>
+
+                    <td>{{ log.event_time }}</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="3">
+                        No activity logs found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<footer class="dashboard-footer">
+    GUJJU CYBERX | Activity Logs
+</footer>
+
+{% endblock %}

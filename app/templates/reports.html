@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-header">
+    <div>
+        <h1>Security Reports</h1>
+        <p>GUJJU CYBERX - File Integrity Monitoring Reports</p>
+    </div>
+</div>
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <h3>Total Files</h3>
+        <h2>{{ total_files }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Total Security Events</h3>
+        <h2>{{ total_events }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Total Scans</h3>
+        <h2>
+            {{ latest_scan["id"] if latest_scan else 0 }}
+        </h2>
+    </div>
+
+</div>
+
+<div class="dashboard-section">
+
+    <h2>Export Security Reports</h2>
+
+    <p>
+        Download your File Integrity Monitor security reports.
+    </p>
+
+    <div class="report-actions">
+
+        <a href="{{ url_for('reports.export_csv') }}"
+           class="scan-button report-link">
+            📊 DOWNLOAD CSV REPORT
+        </a>
+
+        <a href="{{ url_for('reports.export_pdf') }}"
+           class="scan-button report-link">
+            📄 DOWNLOAD PDF REPORT
+        </a>
+
+    </div>
+
+</div>
+
+{% if latest_scan %}
+
+<div class="dashboard-section">
+
+    <h2>Latest Scan Summary</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Metric</th>
+                <th>Count</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>Total Files</td>
+                <td>{{ latest_scan["total_files"] }}</td>
+            </tr>
+
+            <tr>
+                <td>New Files</td>
+                <td>{{ latest_scan["new_files"] }}</td>
+            </tr>
+
+            <tr>
+                <td>Modified Files</td>
+                <td>{{ latest_scan["modified_files"] }}</td>
+            </tr>
+
+            <tr>
+                <td>Deleted Files</td>
+                <td>{{ latest_scan["deleted_files"] }}</td>
+            </tr>
+
+            <tr>
+                <td>Unchanged Files</td>
+                <td>{{ latest_scan["unchanged_files"] }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+{% else %}
+
+<div class="dashboard-section">
+    <h2>No Scan History</h2>
+    <p>Please run your first file scan to generate a security report.</p>
+</div>
+
+{% endif %}
+
+{% endblock %}

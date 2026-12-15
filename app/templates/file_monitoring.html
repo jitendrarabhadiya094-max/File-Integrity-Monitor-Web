@@ -1,0 +1,99 @@
+```{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-header">
+    <div>
+        <h1>File Monitoring</h1>
+        <p>GUJJU CYBERX - File Integrity Monitoring System</p>
+    </div>
+</div>
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <h3>Total Files</h3>
+        <h2>{{ total_files }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>New Files</h3>
+        <h2>{{ new_files }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Modified Files</h3>
+        <h2>{{ modified_files }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Unchanged Files</h3>
+        <h2>{{ unchanged_files }}</h2>
+    </div>
+
+</div>
+
+<div class="dashboard-section">
+
+    <h2>Monitored File Records</h2>
+
+    <p>Current file records stored in the security database.</p>
+
+    <div class="table-responsive">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>File Path</th>
+                    <th>SHA-256 Hash</th>
+                    <th>File Size</th>
+                    <th>Status</th>
+                    <th>Last Scanned</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for file in files %}
+
+                <tr>
+                    <td>{{ file["file_path"] }}</td>
+
+                    <td class="hash-cell">
+                        {{ file["file_hash"] }}
+                    </td>
+
+                    <td>{{ file["file_size"] }} Bytes</td>
+
+                    <td>
+                        <span class="status-badge {{ file['last_status']|lower }}">
+                            {{ file["last_status"] }}
+                        </span>
+                    </td>
+
+                    <td>{{ file["last_scanned"] }}</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5" class="empty-table-message">
+                        No monitored files found.
+                        <br><br>
+                        Add files to the monitored folder and click SCAN NOW.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
+```

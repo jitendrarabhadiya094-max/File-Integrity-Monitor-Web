@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Scan History | GUJJU CYBERX{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <h1>Scan History</h1>
+        <p>File Integrity Scan Records</p>
+    </div>
+
+    <div class="system-status">
+        <span class="status-dot"></span>
+        System Online
+    </div>
+</header>
+
+<section class="welcome-section">
+    <h2>Security Scan History</h2>
+    <p>Review previous file integrity scans and detected changes.</p>
+</section>
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <p>Total Scans</p>
+        <h2>{{ total_scans }}</h2>
+        <span>Recorded scan sessions</span>
+    </div>
+
+</section>
+
+<section class="activity-section">
+
+    <div class="section-heading">
+        <h2>Previous Scan Records</h2>
+        <span>SCAN MONITORING</span>
+    </div>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>SCAN ID</th>
+                    <th>DATE & TIME</th>
+                    <th>TOTAL FILES</th>
+                    <th>NEW</th>
+                    <th>MODIFIED</th>
+                    <th>DELETED</th>
+                    <th>UNCHANGED</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for scan in scans %}
+
+                <tr>
+                    <td>#{{ scan.id }}</td>
+                    <td>{{ scan.scan_time }}</td>
+                    <td>{{ scan.total_files }}</td>
+                    <td>{{ scan.new_files }}</td>
+                    <td>{{ scan.modified_files }}</td>
+                    <td>{{ scan.deleted_files }}</td>
+                    <td>{{ scan.unchanged_files }}</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="7">
+                        No scan history available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+
+<footer class="dashboard-footer">
+    GUJJU CYBERX | Scan History
+</footer>
+
+{% endblock %}
